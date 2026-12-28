@@ -10,6 +10,13 @@ These instructions assume familiarity with running bioinformatics pipelines...
 * Install Conda. 
 [https://docs.conda.io/projects/miniconda/en/latest/index.html](https://docs.conda.io/projects/miniconda/en/latest/index.html)
 
+* Install additional Conda repositories
+
+```
+conda config --add channels conda-forge
+conda config --add channels bioconda
+```
+
 * Create an environment for the MAPseq pipeline.
 
 ```
@@ -22,24 +29,17 @@ conda create -n mapseq python==3.9
 conda activate mapseq
 ```
 
-* Install additional Conda repositories
-
-```
-conda config --add channels conda-forge
-conda config --add channels bioconda
-```
 * Install dependencies, useful tools, confirm update
 
 ```
-# For Linux and Intel MacOS
-	conda install -y pandas pyarrow ipython jupyter numpy scikit-learn matplotlib seaborn biopython scipy fastcluster matplotlib openpyxl bowtie bowtie2 natsort git dask  
+# For Linux and Intel MacOS:
+	conda install -y pandas pyarrow ipython jupyter numpy scikit-learn matplotlib seaborn biopython scipy fastcluster matplotlib openpyxl bowtie bowtie2 natsort git dask kneed mergedeep networkx xlrd 
  
-# For MacOS with MX chips, bowtie not made, git part of x-code, and bowtie2 only available via brew ( https://brew.sh/ )
-    conda install -y pandas pyarrow ipython jupyter numpy scikit-learn matplotlib seaborn biopython scipy fastcluster matplotlib openpyxl natsort dask
- 
+# For MacOS with MX chips, bowtie not made, git part of x-code, and bowtie2 only available via brew ( https://brew.sh/ ):
+    conda install -y pandas pyarrow ipython jupyter numpy scikit-learn seaborn biopython scipy fastcluster matplotlib openpyxl natsort dask kneed mergedeep networkx xlrd 
 ```
 
-* Clone the mapseq-processing software from the repository to the standard location. (This assumes you already have git installed. If not, install it first). 
+* Clone the mapseq-processing software from the repository to the standard location. (This assumes you already have git installed. If not, install it first. On MacOS the XCode developer tools include it.). 
 
 ```
 mkdir ~/git

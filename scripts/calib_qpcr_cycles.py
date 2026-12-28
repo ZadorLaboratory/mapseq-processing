@@ -33,7 +33,7 @@ if __name__ == '__main__':
     parser.add_argument('-c','--config', 
                         metavar='config',
                         required=False,
-                        default=os.path.expanduser('~/git/mapseq-processing/etc/mapseq.conf'),
+                        default=os.path.expanduser('~/git/mapseq-processing/etc/mapseq.novaseq.conf'),
                         type=str, 
                         help='out file.')    
 
